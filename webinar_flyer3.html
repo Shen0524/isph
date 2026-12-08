@@ -71,15 +71,20 @@
   .zone:nth-child(n+3){border-bottom:none}
   .zone .city{font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .zone .time{font-family:'Barlow Condensed';font-weight:700;font-size:32px;line-height:1.1;color:#fff}
-  .zone .time small{font-size:15px;font-weight:600;color:var(--gold-2);letter-spacing:.06em;margin-left:6px}
+  .zone .time small{display:block;font-size:14px;font-weight:600;color:var(--gold-2);letter-spacing:.08em;margin-top:2px}
   .zone.tw{background:rgba(60,196,180,.12)}
   .zone.tw .time{color:var(--teal)}
 
-  /* TBA row */
-  .tba{margin:22px 44px 0;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .tba > div{border:1px dashed rgba(159,176,200,.45);border-radius:10px;padding:12px 14px;text-align:center}
-  .tba .k{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
-  .tba .v{margin-top:3px;font-size:15px;color:var(--muted);font-style:italic}
+  /* chair / panelist / host */
+  .people{margin:22px 44px 0;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .person{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 14px 16px;text-align:center}
+  .person img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid var(--gold);background:var(--navy-3);display:block;margin:0 auto}
+  .person .k{margin-top:12px;font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+  .person .n{margin-top:4px;font-family:'Playfair Display';font-weight:700;font-size:18px;line-height:1.25;color:#fff}
+  .person .a{margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .person .a b{font-weight:600;color:var(--gold-2)}
+  .tagline{margin:26px 44px 0;position:relative;z-index:2;text-align:center;font-family:'Playfair Display';font-style:italic;font-weight:600;font-size:21px;color:var(--gold-2)}
+  .series-tag{margin-top:6px;font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
   /* CTA */
   .cta{margin:28px 44px 0;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;
@@ -99,14 +104,15 @@
   @media (max-width:640px){
     header,.hero{padding-left:22px;padding-right:22px}
     header{flex-direction:column;align-items:flex-start}
-    .speaker,.when,.tba,.cta{margin-left:22px;margin-right:22px}
+    .speaker,.when,.cta{margin-left:22px;margin-right:22px}
     .no{font-size:46px}.topic{font-size:23px}
     .speaker{flex-direction:column;text-align:center;gap:18px}
     .photo{flex-basis:auto;width:150px;height:150px}
     .sp-name{font-size:30px}
     .when{grid-template-columns:1fr}
     .zone .time{font-size:26px}
-    .tba{grid-template-columns:1fr}
+    .people{margin-left:22px;margin-right:22px;grid-template-columns:1fr}
+    .tagline{margin-left:22px;margin-right:22px;font-size:18px}
     .cta{flex-direction:column;align-items:flex-start}
     footer{flex-direction:column;padding-left:22px;padding-right:22px}
   }
@@ -127,18 +133,19 @@
   <section class="hero">
     <div class="series">ISPH Webinar Symposium</div>
     <div class="no">No. <em>3</em></div>
+    <div class="series-tag">ISPH-Africa Webinar Series 1.0</div>
     <h1 class="topic">Precision Nutrition <span class="accent">Beyond Genes</span>: Connecting Individual Health, Food Systems and Everyday Food Choices</h1>
     <div class="rule"></div>
   </section>
 
   <section class="speaker">
     <div class="photo">
-      <img src="https://www.isfph.org/speakers/diana_bogueva.jpg" alt="Dr. Diana Bogueva">
+      <img src="speakers/diana_bogueva.jpg" alt="Dr. Diana Bogueva">
     </div>
     <div>
-      <div class="sp-label">Speaker</div>
+      <div class="sp-label">Guest Speaker</div>
       <div class="sp-name">Dr. Diana Bogueva</div>
-      <div class="sp-aff"><b>Centre for Advanced Food Enginomics (CAFE)</b><br>The University of Sydney</div>
+      <div class="sp-aff"><b>President, GHI-Worldwide</b><br>Curtin University Sustainability Policy Institute</div>
       <div class="sp-country">Australia</div>
     </div>
   </section>
@@ -152,37 +159,54 @@
     <div class="zones">
       <div class="zone">
         <div class="city">Nigeria</div>
-        <div class="time">13:00<small>WAT</small></div>
+        <div class="time">13:00–15:00<small>WAT</small></div>
       </div>
       <div class="zone">
         <div class="city">Sydney, Australia</div>
-        <div class="time">23:00<small>AEDT</small></div>
+        <div class="time">23:00–01:00<small>AEDT</small></div>
       </div>
       <div class="zone">
         <div class="city">Winnipeg, Canada</div>
-        <div class="time">06:00<small>CST · UTC−6</small></div>
+        <div class="time">06:00–08:00<small>CST · UTC−6</small></div>
       </div>
       <div class="zone tw">
         <div class="city">Taiwan</div>
-        <div class="time">20:00<small>CST · UTC+8</small></div>
+        <div class="time">20:00–22:00<small>CST · UTC+8</small></div>
       </div>
     </div>
   </section>
 
-  <section class="tba">
-    <div><div class="k">Chair</div><div class="v">To be announced</div></div>
-    <div><div class="k">Panelist</div><div class="v">To be announced</div></div>
-    <div><div class="k">Speaker Profile</div><div class="v">Coming soon</div></div>
+  <section class="people">
+    <div class="person">
+      <img src="speakers/kunle_oni.jpg" alt="Prof. Dr. Kunle Oni">
+      <div class="k">Webinar Chair</div>
+      <div class="n">Prof. Dr. Kunle Oni</div>
+      <div class="a"><b>Director, ISPH-Africa</b><br>Federal University Oye-Ekiti, Nigeria</div>
+    </div>
+    <div class="person">
+      <img src="speakers/thierry_regnier.jpg" alt="Prof. Dr. Thierry Regnier">
+      <div class="k">Panelist</div>
+      <div class="n">Prof. Dr. Thierry Regnier</div>
+      <div class="a">Tshwane University of Technology<br>Pretoria, South Africa</div>
+    </div>
+    <div class="person">
+      <img src="speakers/chin_kun_wang.jpg" alt="Prof. Dr. Chin-Kun Wang">
+      <div class="k">Host</div>
+      <div class="n">Prof. Dr. Chin-Kun Wang</div>
+      <div class="a"><b>President, ISPH-Worldwide</b><br>Chung Shan Medical University, Taiwan</div>
+    </div>
   </section>
 
   <section class="cta">
     <div>
       <div class="free">Free Admission · Online</div>
       <div class="line">Reserve your seat today</div>
-      <div class="note">Chair, panelist and speaker profile will be announced soon — stay tuned.</div>
+      <div class="note">The Zoom link will be sent to registered participants before the event.</div>
     </div>
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdalKtdhM710j8-dqJEuj5MhBCjOeoxAnzPXzbvmjPeEhoenw/viewform?usp=header" target="_blank" rel="noopener">Register Now →</a>
   </section>
+
+  <div class="tagline">Better Nutrition. Healthier Lives. A Healthier Africa.</div>
 
   <footer>
     <div>Organized by the International Society for Precision Health (ISPH)</div>
